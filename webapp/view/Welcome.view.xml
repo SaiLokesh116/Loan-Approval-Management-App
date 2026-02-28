@@ -1,0 +1,21 @@
+<mvc:View
+    controllerName="project6.controller.Welcome"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage2" title="Welcome">
+
+        <content>
+            <VBox id="_IDGenVBox"
+                alignItems="Center"
+                justifyContent="Center"
+                height="100%">
+
+                <Title id="_IDGenTitle1" text="Welcome to Our Portal 🎉" level="H1"/>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

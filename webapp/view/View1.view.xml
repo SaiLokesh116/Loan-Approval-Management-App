@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="project6.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage" showHeader="false">
+
+        <content>
+
+            <!-- Top Right Buttons -->
+            <HBox id="_IDGenHBox"
+                justifyContent="End"
+                width="100%"
+                class="sapUiSmallMargin">
+
+                <Button id="_IDGenButton"
+                    text="Login"
+                    type="Emphasized"
+                    press="onLoginPress" />
+
+                <Button id="_IDGenButton1"
+                    text="Sign Up"
+                    class="sapUiSmallMarginBegin"
+                    press="onSignUpPress" />
+            </HBox>
+
+            <!-- Center Welcome -->
+            <VBox id="_IDGenVBox1"
+                alignItems="Center"
+                justifyContent="Center"
+                height="80%">
+
+                <Title id="_IDGenTitle"
+                    text="Welcome to Digital Loan Processing System"
+                    level="H2"
+                    class="sapUiMediumMarginBottom" />
+
+                <Text id="_IDGenText"
+                    text="Secure | Smart | Automated | Risk Driven" />
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
