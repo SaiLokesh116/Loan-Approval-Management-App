@@ -1,0 +1,89 @@
+<mvc:View
+    controllerName="project6.controller.LoanDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage4"
+        title="Loan Application Details"
+        showNavButton="true"
+        navButtonPress="onBack">
+
+        <content>
+
+            <VBox id="_IDGenVBox6" class="sapUiMediumMargin">
+
+                <!-- HEADER -->
+                <ObjectHeader id="_IDGenObjectHeader"
+                    title="{fullName}"
+                    number="{loanAmount}"
+                    numberUnit="INR" />
+
+                <HBox id="_IDGenHBox3" class="sapUiSmallMarginTop">
+
+                    <!-- LEFT SIDE -->
+                    <VBox id="_IDGenVBox7" width="50%">
+
+                        <Title id="_IDGenTitle3" text="Loan Type" />
+                        <Text id="_IDGenText1" text="{loanType}" />
+
+                        <Title id="_IDGenTitle4" text="EMI Amount" />
+                        <Text id="_IDGenText10" text="{emiAmount}" />
+
+                        <Title id="_IDGenTitle5" text="Credit Score" />
+                        <Text id="_IDGenText16" text="{creditScore}" />
+
+                    </VBox>
+
+                    <!-- RIGHT SIDE -->
+                    <VBox id="_IDGenVBox8" width="50%">
+
+                        <Title id="_IDGenTitle6" text="Contact Number" />
+                        <Text id="_IDGenText18" text="{contactNumber}" />
+
+                        <Title id="_IDGenTitle7" text="Bank Account" />
+                        <Text id="_IDGenText19" text="{bankAccount}" />
+
+                        <Title id="_IDGenTitle8" text="IFSC Code" />
+                        <Text id="_IDGenText20" text="{bankIFSC}" />
+
+                        <Title id="_IDGenTitle9" text="Bank Branch" />
+                        <Text id="_IDGenText21" text="{bankBranch}" />
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- SUBMISSION INFO -->
+                <Title id="_IDGenTitle10" text="Submitted By" class="sapUiSmallMarginTop"/>
+                <Text id="_IDGenText22" text="{submittedBy}" />
+
+                <Title id="_IDGenTitle11" text="Submitted Date" />
+                <Text id="_IDGenText23" text="{submittedDate}" />
+
+                <!-- STATUS -->
+                <Title id="_IDGenTitle12" text="Status" />
+                <Text id="_IDGenText24" text="{status}" />
+
+                <!-- ACTION BUTTONS -->
+                <HBox id="_IDGenHBox4" class="sapUiMediumMarginTop" justifyContent="Center" renderType="Bare">
+
+                    <Button id="_IDGenButton11"
+                        text="Approve"
+                        type="Accept"
+                        press="onApprove" />
+
+                    <Button id="_IDGenButton12"
+                        text="Reject"
+                        type="Reject"
+                        class="sapUiSmallMarginBegin"
+                        press="onReject" />
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

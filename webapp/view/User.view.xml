@@ -1,0 +1,147 @@
+<mvc:View xmlns:unified="sap.ui.unified"
+    controllerName="project6.controller.User"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page id="_IDGenPage3"
+        title="User Dashboard"
+        showNavButton="true"
+        navButtonPress="onLogout">
+
+        <content>
+            <VBox id="_IDGenVBox4" class="sapUiMediumMargin">
+
+                <!-- Welcome -->
+                <Text id="_IDGenText2" text="Welcome User,"
+                      class="sapUiSmallMarginBottom"/>
+
+                <!-- New Loan Button -->
+                <Button id="_IDGenButton5" text="New Loan"
+                        type="Emphasized"
+                        press="onNewLoanPress"
+                        class="sapUiSmallMarginBottom"/>
+
+                <!-- ================= LOAN SECTION ================= -->
+                <VBox id="loanSection" visible="false">
+                <Label id="_IDGenLabel7" text="Full Name" class="smallLabel" width="200px" />
+            <Input id="_IDGenInput1" value="{/fullName}" placeholder="Enter Full Name" width="300px"/>
+
+            <Label id="_IDGenLabel8" text="Credit Score" />
+            <Input id="_IDGenInput2" value="{/creditScore}" placeholder="Enter Credit Score" type="Number" width="300px"/>
+
+            <Label id="_IDGenLabel9" text="Contact Number" />
+            <Input id="_IDGenInput3" value="{/contactNumber}" placeholder="Enter Contact Number" type="Tel" width="300px"/>
+
+            <Label id="_IDGenLabel10" text="Bank A/C No" />
+            <Input id="_IDGenInput4" value="{/bankAccount}" placeholder="Enter Bank Account Number" type="Number" width="300px"/>
+
+            <Label id="_IDGenLabel11" text="Bank IFSC Code" />
+            <Input id="_IDGenInput5" value="{/bankIFSC}" placeholder="Enter IFSC Code" width="300px"/>
+
+            <Label id="_IDGenLabel12" text="Bank Branch" />
+            <Input id="_IDGenInput6" value="{/bankBranch}" placeholder="Enter Bank Branch" width="300px"/>
+
+            <Label id="_IDGenLabel13" text="Loan Type" />
+            <Input id="_IDGenInput7" value="{/loanType}" placeholder="Enter Loan Type" width="300px" />
+
+            <Label id="_IDGenLabel14" text="Loan Amount" />
+            <Input id="_IDGenInput8" value="{/loanAmount}" placeholder="Enter Loan Amount" liveChange=".onAmountChange" width="300px"/>
+
+            <Label id="_IDGenLabel15" text="EMI Amount" />
+            <Input id="_IDGenInput9" value="{/emiAmount}" editable="false" width="300px"/>
+
+                    <!-- Loan Type -->
+                    <Label id="_IDGenLabel2" text="Loan Type"/>
+                    <Select id="_IDGenSelect" selectedKey="{/loanType}">
+                        <core:Item id="_IDGenItem" key="Home Loan" text="Home Loan"/>
+                        <core:Item id="_IDGenItem1" key="Car Loan" text="Car Loan"/>
+                        <core:Item id="_IDGenItem2" key="Personal Loan" text="Personal Loan"/>
+                    </Select>
+
+                    <!-- Loan Amount -->
+                    <!-- <Label id="_IDGenLabel3" text="Loan Amount"
+                           class="sapUiSmallMarginTop"/>
+                    <Input id="_IDGenInput" value="{/loanAmount}"
+                           type="Number"
+                           liveChange="onAmountChange"
+                           placeholder="Enter amount" width="300px"/> -->
+
+                    <!-- EMI -->
+                    <!-- <Label id="_IDGenLabel4" text="Estimated EMI"
+                           class="sapUiSmallMarginTop"/>
+                    <Text id="_IDGenText3" text="{/emiAmount}"/> -->
+
+                    <!-- Category -->
+                    <Label id="_IDGenLabel5" text="Select Category"
+                           class="sapUiSmallMarginTop"/>
+                    <Select id="categorySelect"
+                            change="onCategoryChange">
+                        <items>
+                            <core:Item id="_IDGenItem3" key="Electronics" text="Electronics"/>
+                            <core:Item id="_IDGenItem4" key="Fashion" text="Fashion"/>
+                            <core:Item id="_IDGenItem5" key="Spare parts" text="Spare parts"/>
+                            <core:Item id="_IDGenItem6" key="Acessories" text="Acessories"/>
+                            <core:Item id="_IDGenItem7" key="others" text="others"/>
+                        </items>
+                    </Select>
+
+                    <!-- Product -->
+                    <!-- <Label id="_IDGenLabel6" text="Select Product"
+                           class="sapUiSmallMarginTop"/>
+                    <Select id="productSelect"
+                            change="onProductSelect"/> -->
+
+                    <!-- Product Image -->
+                    <Image id="productImage"
+                           width="200px"
+                           class="sapUiMediumMarginTop"/>
+
+                    <!-- Selected Product -->
+                    <VBox id="_IDGenVBox5" class="sapUiSmallMarginTop">
+
+    <Text id="_IDGenText4" 
+        text="Enter the details of your product" 
+        class="sapUiSmallMarginBottom" />
+
+    <TextArea id="_IDGenTextArea1"
+        value="{/productDetails}"
+        rows="4"
+        width="100%" />
+<!-- File Attachment -->
+            <Text id="_IDGenLabel4" text="Attach Document - (Pan, Aadhaar)" class="sapUiSmallMarginBottom"/>
+            <unified:FileUploader
+                id="fileUploader"
+                name="userFile"
+                width="300px"
+                buttonText="Choose File"
+                placeholder="No file chosen"
+                change=".onFileSelect"
+            />
+            <Text id="_IDGenText3" text="{/attachedFileName}" width="300px" class="sapUiSmallMarginBottom"/>
+</VBox>
+
+                    <!-- Buttons -->
+                    <HBox id="_IDGenHBox1" class="sapUiMediumMarginTop">
+                        <Button id="_IDGenButton8" text="Submit Loan"
+                                type="Accept"
+                                press="onSubmitLoan"/>
+                        <Button id="_IDGenButton9" text="Cancel"
+                                type="Reject"
+                                press="onCancelLoan"
+                                class="sapUiSmallMarginBegin"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- Logout -->
+                <Button id="_IDGenButton10" text="Logout"
+                        type="Reject"
+                        press="onLogout"
+                        class="sapUiMediumMarginTop"/>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

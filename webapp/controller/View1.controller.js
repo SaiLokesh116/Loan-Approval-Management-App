@@ -12,9 +12,9 @@ sap.ui.define([
 
     return Controller.extend("project6.controller.View1", {
 
+        // ================= INIT =================
         onInit: function () {
 
-            // Load users from localStorage
             var aUsers = JSON.parse(localStorage.getItem("users")) || [];
 
             var oModel = new JSONModel({
@@ -25,37 +25,50 @@ sap.ui.define([
         },
 
         // ================= SIGN UP =================
-        onSignUpPress: function () {
+       onSignUpPress: function () {
 
-            var that = this;
+    var that = this;
 
-            var oRoleDialog = new Dialog({
-                title: "Select Role",
-                content: new VBox({
-                    items: [
+    var oRoleDialog = new Dialog({
+        title: "Select Role",
+        content: new VBox({
+            alignItems: "Center",          // 👈 Horizontal Center
+            justifyContent: "Center",      // 👈 Vertical Center
+            width: "100%",
+            items: [
 
-                        new Button({
-                            text: "Admin",
-                            press: function () {
-                                oRoleDialog.close();
-                                that._openSignUpForm("Admin");
-                            }
-                        }),
+                new Button({
+                    text: "Admin",
+                    width: "150px",         // 👈 Same width for both
+                    class: "sapUiSmallMarginBottom",
+                    press: function () {
+                        oRoleDialog.close();
+                        that._openSignUpForm("Admin");
+                    }
+                }),
 
-                        new Button({
-                            text: "User",
-                            press: function () {
-                                oRoleDialog.close();
-                                that._openSignUpForm("User");
-                            }
-                        })
-                    ]
+                new Button({
+                    text: "User",
+                    width: "150px",
+                    press: function () {
+                        oRoleDialog.close();
+                        that._openSignUpForm("User");
+                    }
                 })
-            });
+            ]
+        }),
+        endButton: new Button({
+            text: "Cancel",
+            press: function () {
+                oRoleDialog.close();
+            }
+        })
+    });
 
-            oRoleDialog.open();
-        },
+    oRoleDialog.open();
+},
 
+        // ================= SIGN UP FORM =================
         _openSignUpForm: function (sRole) {
 
             var that = this;
@@ -67,6 +80,7 @@ sap.ui.define([
             var oDialog = new Dialog({
                 title: sRole + " Sign Up",
                 contentWidth: "400px",
+                textalign:"center",
                 content: new VBox({
                     items: [
 
@@ -86,22 +100,43 @@ sap.ui.define([
                     type: "Emphasized",
                     press: function () {
 
+                        var sName = oName.getValue();
+                        var sMail = oMail.getValue();
+                        var sPass = oPass.getValue();
+
+                        // -------- FIELD VALIDATION --------
+                        if (!sName || !sMail || !sPass) {
+                            MessageToast.show("All fields are mandatory!");
+                            return;
+                        }
+
                         var oModel = that.getView().getModel();
                         var aUsers = oModel.getProperty("/users");
 
-                        aUsers.push({
-                            role: sRole,
-                            name: oName.getValue(),
-                            mail: oMail.getValue(),
-                            password: oPass.getValue()
+                        // -------- DUPLICATE CHECK --------
+                        var bExists = aUsers.some(function (u) {
+                            return u.mail === sMail;
                         });
 
-                        oModel.setProperty("/users", aUsers);
+                        if (bExists) {
+                            MessageToast.show("Email already registered!");
+                            return;
+                        }
 
+                        // -------- SAVE USER --------
+                        var oNewUser = {
+                            role: sRole,
+                            name: sName,
+                            mail: sMail,
+                            password: sPass
+                        };
+
+                        aUsers.push(oNewUser);
+
+                        oModel.setProperty("/users", aUsers);
                         localStorage.setItem("users", JSON.stringify(aUsers));
 
                         MessageToast.show("Registered Successfully");
-
                         oDialog.close();
                     }
                 }),
@@ -144,22 +179,40 @@ sap.ui.define([
                     type: "Emphasized",
                     press: function () {
 
+                        var sMail = oMail.getValue();
+                        var sPass = oPass.getValue();
+
+                        if (!sMail || !sPass) {
+                            MessageToast.show("Enter Mail & Password");
+                            return;
+                        }
+
                         var aUsers = that.getView().getModel().getProperty("/users");
 
-                        var bFound = aUsers.find(function (u) {
-                            return u.mail === oMail.getValue() &&
-                                   u.password === oPass.getValue();
+                        var oUser = aUsers.find(function (u) {
+                            return u.mail === sMail &&
+                                   u.password === sPass;
                         });
 
-                        if (bFound) {
+                        if (oUser) {
 
                             MessageToast.show("Login Successful");
 
+                            // -------- SESSION STORE --------
+                            localStorage.setItem("loggedInUser", JSON.stringify(oUser));
+
+                            // -------- SESSION MODEL --------
+                            var oSessionModel = new JSONModel(oUser);
+                            that.getOwnerComponent().setModel(oSessionModel, "session");
+
                             oDialog.close();
 
-                            that.getOwnerComponent()
-                                .getRouter()
-                                .navTo("RouteWelcome");
+                            // -------- ROLE BASED NAVIGATION --------
+                            if (oUser.role === "Admin") {
+                                that.getOwnerComponent().getRouter().navTo("RouteAdmin");
+                            } else {
+                                that.getOwnerComponent().getRouter().navTo("RouteUser");
+                            }
 
                         } else {
                             MessageToast.show("Invalid Credentials");

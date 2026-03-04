@@ -10,7 +10,7 @@
             <!-- Top Right Buttons -->
             <HBox id="_IDGenHBox"
                 justifyContent="End"
-                width="100%"
+                width="90%"
                 class="sapUiSmallMargin">
 
                 <Button id="_IDGenButton"

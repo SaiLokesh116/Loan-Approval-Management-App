@@ -69,26 +69,43 @@
     "controlAggregation": "pages",
     "async": true
   },
-  "routes": [
-    {
-      "pattern": "",
-      "name": "RouteView1",
-      "target": "TargetView1"
-    },
-    {
-      "pattern": "welcome",
-      "name": "RouteWelcome",
-      "target": "TargetWelcome"
-    }
-  ],
-  "targets": {
-    "TargetView1": {
-      "viewName": "View1"
-    },
-    "TargetWelcome": {
-      "viewName": "Welcome"
-    }
-  }
+"routes": [
+  {
+    "pattern": "",
+    "name": "RouteView1",
+    "target": "TargetView1"
+  },
+  {
+    "pattern": "admin",
+    "name": "RouteAdmin",
+    "target": "TargetAdmin"
+  },
+  {
+    "pattern": "user",
+    "name": "RouteUser",
+    "target": "TargetUser"
+  },
+  {
+  "name": "LoanDetail",
+  "pattern": "loanDetail",
+  "target": "LoanDetail"
+}
+],
+"targets": {
+  "TargetView1": {
+    "viewName": "View1"
+  },
+  "TargetAdmin": {
+    "viewName": "Admin"
+  },
+  "TargetUser": {
+    "viewName": "User"
+  },
+ "LoanDetail": {
+  "viewName": "LoanDetail",
+  "viewLevel": 2
+}
+}
 },
     "rootView": {
       "viewName": "project6.view.App",
