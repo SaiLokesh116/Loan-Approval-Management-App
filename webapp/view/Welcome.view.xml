@@ -3,7 +3,14 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
 
-    <Page id="_IDGenPage2" title="Welcome">
+    <Page id="_IDGenPage1" title="Welcome">
+
+        <headerContent>
+            <Button id="_IDGenButton2"
+                text="Logout"
+                type="Reject"
+                press="onLogoutPress" />
+        </headerContent>
 
         <content>
             <VBox id="_IDGenVBox"
@@ -11,7 +18,7 @@
                 justifyContent="Center"
                 height="100%">
 
-                <Title id="_IDGenTitle1" text="Welcome to Our Portal 🎉" level="H1"/>
+                <Title id="_IDGenTitle2" text="Welcome to Our Portal 🎉" level="H1"/>
 
             </VBox>
         </content>
